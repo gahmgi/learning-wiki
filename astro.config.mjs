@@ -5,7 +5,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 // Portability: static output to dist/ only. No host-specific files (netlify.toml, _redirects, _headers).
-// Redirects live here so any static host (Netlify now, Cloudflare Pages later) serves them the same way.
+// Redirects live here so any static host serves them the same way (Cloudflare Pages since 2026-12-01, Netlify before).
 // The wiki lives under /wiki/ so a homepage can take / later without breaking published links.
 
 const CATEGORIES = [
@@ -23,8 +23,8 @@ const hasPages = (dir) => {
 };
 
 export default defineConfig({
-	// Update when a custom domain replaces the Netlify subdomain.
-	site: 'https://magical-druid-50492b.netlify.app',
+	// Cloudflare Pages project learning-wiki, custom domain since 2026-12-01 (old Netlify magical-druid-50492b redirects here).
+	site: 'https://wiki.aboutlog.app',
 	output: 'static',
 	redirects: { '/': '/wiki/' },
 	integrations: [

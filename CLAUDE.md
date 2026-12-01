@@ -20,20 +20,20 @@
 - 푸시 자격증명은 원격 URL 소유자(`gahmgi`)를 보고 개인 계정으로 자동으로 붙습니다. `gh auth switch`는 필요 없습니다.
   확인: `git config --get-urlmatch credential.helper https://github.com/gahmgi/learning-wiki`
 
-## 2. 이식성 규칙 (Netlify → Cloudflare Pages 이전 대비)
+## 2. 이식성 규칙 (어느 정적 호스트에서도 같은 결과)
 
-나중에 워크노트와 함께 Cloudflare Pages로 옮깁니다. 어느 정적 호스트에서도 같은 결과가 나와야 합니다.
+2026-12-01 Netlify에서 Cloudflare Pages(프로젝트 `learning-wiki`, 주소 `https://wiki.aboutlog.app/wiki/`)로 옮겼습니다. GitHub `main`에 병합하면 Pages가 `npm run build` → `dist/`를 배포하고, PR마다 미리보기 주소가 뜹니다. 옛 주소 `magical-druid-50492b.netlify.app`은 새 주소로 넘깁니다. 다시 옮길 때도 같은 결과가 나오도록 아래 규칙을 지킵니다.
 
 | 규칙 | 이유 |
 |---|---|
 | 빌드는 `npm run build` → `dist/` 그대로 | 호스트 설정이 "빌드 명령 + 배포 폴더" 두 칸이면 끝나도록 |
 | `dist/`만 배포. 저장소 루트를 배포 폴더로 두지 않음 | `CLAUDE.md`·원 노트 ID 등 작업 파일이 공개되지 않도록 |
-| Netlify 전용 기능 금지: Functions, Forms, Identity, `netlify.toml`, `_redirects`, `_headers` | 옮길 때 다시 만들 일이 없도록 |
+| 호스트 전용 기능 금지: Functions, Forms, Identity, `netlify.toml`, `_redirects`, `_headers`, `wrangler.*` | 옮길 때 다시 만들 일이 없도록 |
 | 리다이렉트는 `astro.config.mjs`의 `redirects`에만 | Astro가 정적 HTML로 만들어 어느 호스트에서든 동작 |
 | 클라이언트 JS가 필요한 부품을 만들지 않음 | 정적 HTML·CSS만으로 그려지도록 |
 
 비밀번호 보호가 필요해지면 코드가 아니라 **호스트 대시보드**에서 겁니다.
-Netlify는 Pro 플랜의 Project visibility, Cloudflare는 Access입니다.
+Cloudflare에서는 Access입니다(개인 위키 `gahmgi/private-wiki`가 그렇게 잠겨 있습니다).
 
 ## 3. 페이지 틀
 
@@ -136,7 +136,7 @@ import SummaryCard from '../../../../components/SummaryCard.astro';
 
 1. 형기님이 쓰고 싶은 내용과 캡처를 주면 Claude가 카테고리 폴더에 `origin: wiki` 페이지를 짭니다.
    이미지는 `src/assets/<카테고리>/`에 webp로 넣습니다(예시: `wiki/design/ui-design-references.mdx`).
-2. 브랜치 → PR을 열고 Netlify 배포 미리보기에서 봅니다. 간단한 문장 수정은 GitHub 웹에서 파일을 직접 고쳐도 같은 미리보기가 뜹니다.
+2. 브랜치 → PR을 열고 Cloudflare Pages 미리보기에서 봅니다. 간단한 문장 수정은 GitHub 웹에서 파일을 직접 고쳐도 같은 미리보기가 뜹니다.
 3. 병합하면 배포됩니다. WorkNote에는 아무것도 쓰지 않습니다.
 4. 웹 편집기는 **Pages CMS**(app.pagescms.org)입니다(2026-11-12 시험 후 채택, PR #4). gahmgi 계정으로 로그인합니다.
    설정은 저장소 맨 위 `.pages.yml` 하나이고 빌드 결과(`dist/`)에 들어가지 않아 이식성 규칙과 부딪히지 않습니다.
@@ -157,7 +157,7 @@ WorkNote가 원본이고 위키는 발행본입니다. 위키에서 고친 내�
 3. **페이지 작성**: 위 페이지 틀대로 카테고리 폴더에 만듭니다. 원 노트를 그대로 옮기지 않고, 시각화 부품을 써서 다시 짭니다.
 4. **검사**: `npm run build`가 통과해야 합니다. 출력 전에 글쓰기 린터를 돌립니다.
    `node "G:\내 드라이브\1. Project\도구\글쓰기린터\글쓰기린터.mjs" <파일> --유형=기록`
-5. **PR**: `main`에 바로 푸시하지 않고 브랜치 → PR을 엽니다. Netlify 배포 미리보기 주소에서 확인합니다.
+5. **PR**: `main`에 바로 푸시하지 않고 브랜치 → PR을 엽니다. Cloudflare Pages 미리보기 주소(PR 댓글에 붙음)에서 확인합니다.
 6. **병합**: `main`에 병합하면 자동 배포됩니다.
 7. **원 노트에 주소 덧붙이기**: 원 노트 끝 `## 위키` 절에 배포 주소 한 줄만 덧붙입니다(`append_note`).
    원 노트 본문은 고치지 않습니다. 제목의 `[위키]`도 그대로 둡니다(발행 여부는 주소 줄로 판단).
