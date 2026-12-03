@@ -1,0 +1,201 @@
+---
+title: UX 용어와 기본기
+description: 개인 메모 앱의 데스크톱 화면을 고치면서 배운 화면 용어, 판단 기준이 된 기본기 여섯 가지, 근거로 삼은 레퍼런스를 정리합니다.
+origin: wiki
+status: 레퍼런스는 2026-12-02에 직접 열어 확인한 자료만 실었습니다. 본문 폭과 스크롤바는 앱에 반영한 내용이고, 좌우 칸의 배치와 움직임은 시제품에서만 확인했습니다. 검수는 AI가 화면 그림을 보고 한 것이며 실제 사용자 시험은 하지 않았습니다.
+learned: 2026-12-03
+sources:
+  - title: WCAG 2.2 Understanding 1.4.8 Visual Presentation
+    url: https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html
+  - title: Obsidian 개발자 문서, CSS 변수(Editor/File)
+    url: https://docs.obsidian.md/Reference/CSS+variables/Editor/File
+  - title: Obsidian 포럼, Adjustable Readable Line Length
+    url: https://forum.obsidian.md/t/adjustable-readable-line-length/7564
+    note: 사용자 글. 공식 문서 아님
+  - title: Notion 도움말, Style & customize your page
+    url: https://www.notion.com/help/customize-and-style-your-content
+  - title: Logseq 포럼, Be able to adjust the width of content area
+    url: https://discuss.logseq.com/t/be-able-to-adjust-the-width-of-content-area/2749
+    note: 사용자 글. 공식 문서 아님
+  - title: MDN, scrollbar-width
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-width
+  - title: MDN, scrollbar-color
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-color
+  - title: MDN, scrollbar-gutter
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-gutter
+  - title: Chrome for Developers, Scrollbar styling
+    url: https://developer.chrome.com/docs/css-ui/scrollbar-styling
+  - title: NN/g, Scrolling and Scrollbars
+    url: https://www.nngroup.com/articles/scrolling-and-scrollbars/
+    note: 2005년 글
+  - title: Baymard, Inline Scroll Areas
+    url: https://baymard.com/blog/inline-scroll-areas
+    note: 2014년 글. 쇼핑 사이트 연구
+  - title: VS Code, Custom Layout
+    url: https://code.visualstudio.com/docs/configure/custom-layout
+  - title: Linear 변경 기록, collapsible sidebar
+    url: https://linear.app/changelog/unpublished-collapsible-sidebar
+  - title: Notion 도움말, Navigate with the sidebar
+    url: https://www.notion.com/help/navigate-with-the-sidebar
+  - title: GitHub 변경 기록, pull request file tree
+    url: https://blog.github.com/changelog/2022-03-16-pull-request-file-tree-beta/
+  - title: Obsidian 도움말, Sidebar
+    url: https://obsidian.md/help/sidebar
+  - title: Obsidian 포럼, Sidebar Toggle Controls
+    url: https://forum.obsidian.md/t/obsidian-interface-sidebar-toggle-controls/75416
+    note: 사용자 글. 공식 문서 아님
+---
+
+import SummaryCard from '../../../../components/SummaryCard.astro';
+
+<SummaryCard
+	title="화면의 부분마다 이름이 있고, 이름을 알면 불편한 곳을 짧게 말할 수 있습니다."
+	points={[
+		'스크롤바에서 잡아 끄는 부분은 「썸」, 썸이 오르내리는 길은 「트랙」입니다.',
+		'About Log에서는 왼쪽 목록을 닫을 때 읽던 글이 옆으로 밀렸습니다. 본문을 화면 가운데에 고정한 시안에서는 글이 제자리에 머물렀습니다.',
+	]}
+/>
+
+개인 메모 앱 About Log의 데스크톱 화면을 이틀 동안 고치면서 배운 것을 정리합니다. 화면의 어느 부분이 불편한지는 느끼는데 그 부분을 부르는 이름을 몰라 설명이 길어지는 일이 많았습니다.
+
+## 용어
+
+### 배치
+
+| 용어 | 뜻 |
+|---|---|
+| 사이드바 | 화면 왼쪽이나 오른쪽 끝에 세로로 놓인 보조 칸입니다. 보통 목록이나 메뉴가 들어갑니다. |
+| 패널 | 화면을 나눈 칸 하나를 가리키는 말입니다. 사이드바도 패널의 한 종류입니다. |
+| 읽기 폭 | 글이 한 줄에 표시되는 너비입니다. 같은 크기의 글자라면 읽기 폭이 넓을수록 한 줄에 글자가 더 많이 들어갑니다. |
+| 여백 | 내용이 없는 빈 곳입니다. 칸 안쪽의 여백과 칸 사이의 여백을 구분합니다. |
+| 거터 | 칸과 칸 사이에 일부러 띄운 틈입니다. |
+| 도킹 | 칸을 화면이나 창의 한쪽 끝에 붙여 두는 것입니다. |
+
+### 스크롤
+
+| 용어 | 뜻 |
+|---|---|
+| 스크롤바 | 내용이 칸보다 길 때 칸 가장자리에 생기는 막대입니다. |
+| 썸(thumb) | 스크롤바에서 손으로 잡아 끄는 부분입니다. 썸의 길이는 전체 내용 중 지금 보이는 비율을 나타냅니다. |
+| 트랙(track) | 썸이 오르내리는 길입니다. |
+| 스크롤 거터 | 스크롤바가 들어갈 자리입니다. 이 자리를 미리 잡아 두면 스크롤바가 생기거나 사라질 때 내용이 좌우로 흔들리지 않습니다. |
+
+### 조작
+
+| 용어 | 뜻 |
+|---|---|
+| 리사이저(분할선) | 칸과 칸의 경계에 있는 선입니다. 이 선을 끌어 칸의 폭을 바꿉니다. |
+| 토글 | 누를 때마다 켜짐과 꺼짐이 바뀌는 단추입니다. |
+| 세그먼트 전환 | 나란히 붙은 선택지 가운데 하나만 고르는 단추 묶음입니다. 「보기」와 「편집」처럼 두 상태 중 하나를 고를 때 씁니다. |
+| 아이콘 버튼 | 글자 없이 그림만 있는 단추입니다. |
+| 툴팁 | 단추에 마우스를 올리면 뜨는 짧은 설명입니다. 아이콘 버튼에는 툴팁을 붙여 이름을 알려 줍니다. |
+| 칩 | 상태나 분류를 알려 주는 작은 꼬리표입니다. 대개 누르는 용도가 아닙니다. |
+
+### 움직임
+
+| 용어 | 뜻 |
+|---|---|
+| 트랜지션(transition) | 화면의 상태가 바뀔 때 한 번에 바뀌지 않고 짧은 시간에 걸쳐 바뀌는 것입니다. |
+| 지속 시간 | 트랜지션이 걸리는 시간입니다. |
+| 이징(easing) | 트랜지션 도중의 속도 변화입니다. 처음에 빠르고 끝에서 느려지면 칸이 부드럽게 멈추는 것처럼 보입니다. |
+| 레이아웃 애니메이션 | 칸의 폭이나 위치를 실제로 바꿔 가며 움직이는 방식입니다. 주변 내용의 자리를 매 순간 다시 계산해야 해서 내용이 많으면 끊겨 보일 수 있습니다. |
+| 모습만 옮기는 애니메이션(transform) | 주변 내용은 제자리에 두고 화면에 그려진 모습만 옮기거나 키우는 방식입니다. 주변 내용을 다시 계산하지 않아 가볍습니다. |
+| 움직임 줄이기 설정(prefers-reduced-motion) | 화면의 움직임을 줄여 달라고 사용자가 운영체제에 해 둔 설정입니다. 앱은 이 설정이 켜져 있으면 트랜지션을 없애거나 줄여야 합니다. |
+
+### 이동
+
+| 용어 | 뜻 |
+|---|---|
+| 방문 기록 | 브라우저가 기억하는 화면 이동 순서입니다. 뒤로 단추와 앞으로 단추는 이 기록을 따라 이전 화면이나 다음 화면으로 갑니다. |
+| 해시 라우팅 | 주소의 # 뒤에 오는 글자로 어느 화면인지 구분하는 방식입니다. About Log에서는 이렇게 화면을 옮기면 브라우저에 방문 기록이 남습니다. |
+
+### 검수
+
+| 용어 | 뜻 |
+|---|---|
+| 첫 사용자 검수 | 앱을 처음 보는 사람이라면 어디에서 망설일지 적어 보는 검수입니다. 이번에는 AI에 화면 그림만 보여 주고 적게 했습니다. |
+| 블라인드 | 검수자가 어느 시안이 새 시안인지 모르게 하는 것입니다. 파일 이름에서 시안 이름을 지우는 방법을 썼습니다. |
+| 막힘과 거슬림 | 막힘은 다음 행동을 할 수 없게 만드는 문제이고, 거슬림은 할 수는 있지만 불편한 문제입니다. |
+| 실측 | 화면에서 위치나 크기를 직접 재는 일입니다. 이 글에서는 픽셀(px) 단위로 쟀습니다. |
+
+## 기본기 여섯 가지
+
+아래 사례 가운데 본문 폭과 스크롤바는 앱에 반영했습니다. 좌우 칸의 배치와 움직임, 뒤로 단추와 앞으로 단추는 시제품에서 확인했습니다.
+
+### 본문 폭 제한
+
+한 줄이 길면 줄 끝에서 다음 줄의 처음을 찾기 어렵습니다. About Log의 데일리 화면은 본문 폭에 상한이 없어서 가로 1920px 화면에서 한 줄이 126자였습니다. 같은 앱의 노트 화면은 이미 폭을 736px로 제한해 한 줄이 61자였습니다. 데일리 본문도 한 줄 약 81자로 제한했습니다.
+
+웹 접근성 지침(WCAG 2.2)은 한 줄에 80자 이하, 한국어·중국어·일본어 글은 40자 이하로 읽을 수 있어야 한다고 설명합니다. 처음부터 그 폭으로 표시하거나, 사용자가 폭을 줄여 그 범위에 맞출 수 있게 하면 됩니다. 반영한 뒤의 검수 2회에서도 81자가 길다는 지적이 모두 나왔으므로 이 값은 더 줄일 여지가 있습니다.
+
+### 움직이지 않는 본문
+
+옆 칸을 열고 닫을 때 읽던 글의 위치가 바뀌면 눈이 글을 다시 찾아야 합니다. 고치기 전 About Log는 본문과 오른쪽 칸을 한 덩어리로 묶어 남은 자리의 가운데에 두었습니다. 가로 2560px 화면에서 왼쪽 목록을 닫으면 본문이 왼쪽으로 210px 움직였습니다. 본문을 화면 가운데에 고정하고 양쪽 칸을 화면 끝에 붙인 시안에서는 본문이 움직이지 않았습니다.
+
+스크롤바도 같은 문제를 만듭니다. 내용이 길어져 스크롤바가 생기거나 짧아져 사라지면 본문이 그 두께만큼 흔들립니다. 스크롤바가 들어갈 자리를 미리 비워 두면 본문은 제자리에 머뭅니다. About Log에서 실제로 고친 부분은 스크롤바의 두께입니다. 기본 스크롤바가 옆 칸을 접는 단추와 겹쳐서 막대 두께를 15px에서 8px로 줄였습니다.
+
+### 종류가 다르면 다른 모양
+
+「보기」와 「편집」 중 하나를 고르는 단추와 현재 상태를 알려 주는 꼬리표가 같은 모양이면, 꼬리표도 눌러 볼 수 있다고 생각하기 쉽습니다. About Log의 화면 디자인 지침은 기능을 실행하는 단추, 상태를 고르는 단추, 현재 상태를 표시하는 꼬리표의 모양을 구분합니다.
+
+같은 종류라도 같은 그림을 두 곳에 쓰면 헷갈립니다. 오른쪽 칸을 접는 아이콘을 날짜 줄에 두었을 때는 검수 2회 모두 왼쪽 목록을 여는 단추와 헷갈린다고 적었습니다. 같은 아이콘을 좌우로 뒤집어 맨 위 줄의 오른쪽 끝에 두자 이 지적은 2회 모두 나오지 않았습니다.
+
+### 대상 곁에 두는 도구
+
+단추는 그 단추가 다루는 대상 가까이에 둡니다. 시제품에서는 오른쪽 칸을 여닫는 단추를 화면 오른쪽 끝에, 왼쪽 목록을 여닫는 단추를 왼쪽 끝에 두었습니다. 왼쪽 목록 단추 옆에는 방문 기록을 따라 이전 화면이나 다음 화면으로 이동하는 단추를 두었습니다.
+
+오른쪽 칸에는 어제와 내일의 기록이 들어 있습니다. 이 칸을 여닫는 단추를 처음에는 「어제·내일」이라는 글자로 만들었고, 나중에 같은 기능을 하는 칸 모양 아이콘으로 바꿨습니다. 글자 단추를 보고 어떤 기능인지 모르겠다는 지적이 검수 10회 중 3회 나왔습니다. 칸 모양 아이콘을 화면 오른쪽 끝에 둔 시안을 두 차례 검수했을 때는 같은 지적이 없었습니다. 다만 두 시안은 단추의 표시와 위치가 함께 달라서, 어느 쪽이 도움이 됐는지는 가릴 수 없습니다.
+
+### 화면을 보여 주고 내리는 결정
+
+말로 설명한 배치는 서로 다르게 상상하기 쉽습니다. 시안은 실제 앱 화면 위에 실제와 비슷한 견본 데이터를 넣어 만들고, 고치기 전 화면과 나란히 놓아 비교했습니다. 칸이 미끄러지듯 열리는 움직임은 정지 화면으로 판단할 수 없어 눌러 볼 수 있는 시제품을 따로 만들었습니다.
+
+About Log의 화면 디자인 지침에서 정한 트랜지션 시간은 0.11초와 0.17초입니다. 앱 지침에서 움직임을 줄 수 있는 대상은 색, 투명도, 화면에 그려진 칸의 위치로 한정합니다. 시제품에서는 0.22초에 걸쳐 칸의 폭과 여백을 바꿨습니다. 앱에 반영할 때는 지침을 따를지, 지침을 고칠지 정해야 합니다.
+
+견본 데이터의 품질도 판단에 영향을 줍니다. 견본으로 넣은 목록에서는 제목과 미리보기에 같은 문장이 보였습니다. 화면 배치를 검토한 12건 모두에서 이 중복을 지적했습니다.
+
+### 검수 건수보다 실측
+
+AI에 고치기 전 화면을 두 번 보여 줬지만, 오른쪽 끝에 299px이나 비어 있다는 지적은 한 번도 나오지 않았습니다. 이 여백이 화면을 고치기 시작한 이유였습니다. 왼쪽 목록을 닫을 때 본문이 움직이는지는 정지 화면 한 장으로 판단하기 어려워, 목록을 열었을 때와 닫았을 때의 본문 위치를 재어 비교했습니다.
+
+지적 건수가 방향을 잘못 가리킨 사례도 있었습니다. 목록과 본문 사이가 넓다는 지적은 칸을 화면 끝에 붙인 시안에서도 그대로 나왔고, 칸의 폭을 넓힌 시안에서만 2회 모두 사라졌습니다. 여기서 확인하려던 것은 왼쪽 목록을 닫아도 읽던 글이 제자리에 있는지였습니다. 목록을 열었을 때와 닫았을 때 본문 위치가 같았던 시안, 곧 본문을 화면 가운데에 고정한 배치를 골랐습니다.
+
+## 레퍼런스
+
+### 본문 폭
+
+| 자료 | 구분 | 확인한 내용 |
+|---|---|---|
+| [WCAG 2.2 Understanding 1.4.8](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html) | 공식 문서 | 사용자가 한 줄을 80자 이하로 볼 수 있어야 합니다. 한국어·중국어·일본어 글의 기준은 40자 이하입니다. |
+| [Obsidian 개발자 문서, CSS 변수](https://docs.obsidian.md/Reference/CSS+variables/Editor/File) | 공식 문서 | 읽기 좋은 줄 길이를 켰을 때의 폭을 변수 하나로 둡니다. 기본값은 적혀 있지 않습니다. |
+| [Obsidian 포럼, Adjustable Readable Line Length](https://forum.obsidian.md/t/adjustable-readable-line-length/7564) | 사용자 글 | 읽기 좋은 줄 길이를 켜면 본문 폭이 700px이라고 사용자가 적었습니다. 공식 도움말에서는 이 값의 근거를 찾지 못했습니다. |
+| [Notion 도움말, Style & customize your page](https://www.notion.com/help/customize-and-style-your-content) | 공식 문서 | 기본은 폭을 제한하고 「Full width」를 켜면 여백이 줄어듭니다. 기본 폭의 값은 적혀 있지 않습니다. |
+| [Logseq 포럼, Be able to adjust the width of content area](https://discuss.logseq.com/t/be-able-to-adjust-the-width-of-content-area/2749) | 사용자 글 | 넓게 보는 모드를 단축키로 켭니다. 기본 폭의 값은 글에 없습니다. |
+
+### 스크롤바
+
+| 자료 | 구분 | 확인한 내용 |
+|---|---|---|
+| [MDN, scrollbar-width](https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-width) | 공식 문서 | 스크롤바를 얇게 할 수 있습니다. 숨기는 값은 접근성을 해치므로 피하라고 적혀 있습니다. |
+| [MDN, scrollbar-color](https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-color) | 공식 문서 | 썸과 트랙의 색을 정합니다. 둘 사이의 대비를 3:1 이상으로 안내합니다. |
+| [MDN, scrollbar-gutter](https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-gutter) | 공식 문서 | 스크롤바 자리를 미리 잡아 내용이 흔들리지 않게 합니다. |
+| [Chrome for Developers, Scrollbar styling](https://developer.chrome.com/docs/css-ui/scrollbar-styling) | 공식 문서 | 얇은 스크롤바의 두께는 플랫폼이 정하며 px 값으로 지정할 수 없습니다. |
+| [NN/g, Scrolling and Scrollbars](https://www.nngroup.com/articles/scrolling-and-scrollbars/) | 전문 기관 글(2005년) | 스크롤바를 새로 그리지 말고 기본 스크롤바를 쓰라고 권합니다. 오래된 글입니다. |
+| [Baymard, Inline Scroll Areas](https://baymard.com/blog/inline-scroll-areas) | 전문 기관 글(2014년) | 스크롤바가 숨어 있으면 칸 안에 내용이 더 있다는 것을 사용자가 알아보지 못합니다. 쇼핑 사이트 연구입니다. |
+
+### 칸을 접는 단추
+
+| 자료 | 구분 | 확인한 내용 |
+|---|---|---|
+| [VS Code, Custom Layout](https://code.visualstudio.com/docs/configure/custom-layout) | 공식 문서 | 칸을 켜고 끄는 단추가 창 맨 위의 제목 표시줄에 있고, 메뉴와 단축키로도 여닫습니다. |
+| [Linear 변경 기록, collapsible sidebar](https://linear.app/changelog/unpublished-collapsible-sidebar) | 공식 문서 | 키 하나로 사이드바를 접고 폅니다. 단추의 위치는 글에 없습니다. |
+| [Notion 도움말, Navigate with the sidebar](https://www.notion.com/help/navigate-with-the-sidebar) | 공식 문서 | 단추와 단축키로 사이드바를 여닫습니다. 왼쪽 사이드바에 대한 설명입니다. |
+| [GitHub 변경 기록, pull request file tree](https://blog.github.com/changelog/2022-03-16-pull-request-file-tree-beta/) | 공식 문서 | 접는 단추가 접히는 칸 바로 위에 있습니다. |
+| [Obsidian 도움말, Sidebar](https://obsidian.md/help/sidebar) | 공식 문서 | 좌우 사이드바를 아이콘으로 접고 폅니다. 아이콘의 정확한 위치는 적혀 있지 않습니다. |
+| [Obsidian 포럼, Sidebar Toggle Controls](https://forum.obsidian.md/t/obsidian-interface-sidebar-toggle-controls/75416) | 사용자 글 | 접는 단추가 접히는 칸에서 떨어져 있어 찾기 어렵다는 사용자 의견입니다. |
+
+## 확인하지 못한 것
+
+- 한글 한 줄의 글자 수 권장값은 WCAG의 40자만 확인했습니다. W3C의 한글 조판 요구사항 문서에는 권장값이 없었습니다.
+- 얇은 스크롤바가 윈도우의 크롬에서 몇 px로 그려지는지는 문서에 없어 확인하지 못했습니다.
+- 스크롤바 색은 파이어폭스, 사파리, 실제 윈도우 크롬에서 보지 못했습니다.
