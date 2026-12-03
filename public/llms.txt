@@ -1,0 +1,29 @@
+# loglab study wiki
+
+> 공부한 것을 표와 흐름으로 정리해 두는 개인 위키입니다. 게임 개발과 AI 아트 파이프라인에서 시작해 도구, 조직·직무, 디자인으로 넓혀 갑니다.
+
+글마다 무엇을 확인했고 무엇을 아직 보지 못했는지(정리 상태)와 출처를 함께 적습니다. 확인 범위가 좁은 글은 그 사실을 본문에 밝힙니다.
+
+## 주제
+
+- 파이프라인: AI가 그림을 만들어도 게임에 들어가는 것은 에셋이라는 관점에서, 사람이 남는 자리를 정리합니다.
+- 도구: AI 코딩 에이전트의 검증 루프, AI를 활용한 기획서 작성, 멀티 에이전트 운용의 구조와 비용.
+- 조직·직무: AI 시대의 성과관리와 HR의 역할.
+- 디자인: 화면 용어와 기본기, UI·디자인 레퍼런스, 이 위키의 디자인을 정한 과정.
+
+## 글 목록
+
+- [loglab study wiki](https://wiki.aboutlog.app/wiki/): 홈. 주제별 글 목록.
+- [왜 게임 개발자는 여전히 포토샵·일러스트레이터를 쓰는가](https://wiki.aboutlog.app/wiki/pipeline/why-artists-still-use-photoshop/)
+- [AI 코딩 에이전트의 검증 루프](https://wiki.aboutlog.app/wiki/tools/agent-verification-loop/)
+- [AI를 활용한 기획서 작성 방법론](https://wiki.aboutlog.app/wiki/tools/ai-proposal-writing-method/)
+- [멀티 에이전트 운용의 구조와 비용](https://wiki.aboutlog.app/wiki/tools/multi-agent-orchestration/)
+- [AI 시대의 성과관리와 HR의 역할](https://wiki.aboutlog.app/wiki/org-roles/ai-era-performance-management/)
+- [UX 용어와 기본기](https://wiki.aboutlog.app/wiki/design/ux-terms-and-basics/)
+- [UI·디자인 레퍼런스](https://wiki.aboutlog.app/wiki/design/ui-design-references/)
+
+## 참고
+
+- 글은 한국어로 씁니다. 본문은 합니다체이고, 소제목은 명사구입니다.
+- 일부 글은 WorkNote의 학습 노트에서 발행하고, 일부는 위키에서 직접 씁니다. 어느 쪽인지는 글마다 「쓴 곳」에 적혀 있습니다.
+- 이 위키를 만든 사람이 운영하는 기록 앱은 https://aboutlog.app/ 에 있습니다.
