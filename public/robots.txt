@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Astro(Starlight)가 사이트맵을 만든다. 위키는 /wiki/ 아래에 있고, 이 파일은 뿌리에 둔다.
+Sitemap: https://wiki.aboutlog.app/sitemap-index.xml

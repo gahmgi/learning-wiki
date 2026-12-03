@@ -8,6 +8,9 @@ import { fileURLToPath } from 'node:url';
 // Redirects live here so any static host serves them the same way (Cloudflare Pages since 2026-12-01, Netlify before).
 // The wiki lives under /wiki/ so a homepage can take / later without breaking published links.
 
+// One place for the public origin: sitemap, canonical, and the structured data below all read it.
+const SITE = 'https://wiki.aboutlog.app';
+
 const CATEGORIES = [
 	{ label: '파이프라인', dir: 'pipeline' },
 	{ label: '도구', dir: 'tools' },
@@ -22,9 +25,21 @@ const hasPages = (dir) => {
 	return existsSync(path) && readdirSync(path).some((f) => /\.mdx?$/.test(f));
 };
 
+// Site-wide structured data. Starlight has no field for this, so it goes in through `head`.
+// Each article carries its own Article block from src/components/PageTitle.astro.
+const SITE_LD = JSON.stringify({
+	'@context': 'https://schema.org',
+	'@type': 'WebSite',
+	name: 'loglab study wiki',
+	alternateName: '학습 위키',
+	url: `${SITE}/wiki/`,
+	inLanguage: 'ko',
+	description: '공부한 것을 표와 흐름으로 정리해 두는 개인 위키입니다.',
+});
+
 export default defineConfig({
 	// Cloudflare Pages project learning-wiki, custom domain since 2026-12-01 (old Netlify magical-druid-50492b redirects here).
-	site: 'https://wiki.aboutlog.app',
+	site: SITE,
 	output: 'static',
 	redirects: { '/': '/wiki/' },
 	integrations: [
@@ -33,6 +48,19 @@ export default defineConfig({
 			favicon: '/favicon.svg',
 			defaultLocale: 'root',
 			locales: { root: { label: '한국어', lang: 'ko' } },
+			// Link previews and structured data (2026-12-03). Starlight emits og:title/og:url but no og:image,
+			// so the 1200x630 image in public/ is attached here. Same picture for every page; per-page pictures
+			// would need a Head override and a build check.
+			head: [
+				{ tag: 'meta', attrs: { property: 'og:image', content: `${SITE}/og-image.png` } },
+				{ tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+				{ tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+				{
+					tag: 'meta',
+					attrs: { property: 'og:image:alt', content: 'loglab study wiki. 공부한 것을 표와 흐름으로 정리해 두는 개인 위키' },
+				},
+				{ tag: 'script', attrs: { type: 'application/ld+json' }, content: SITE_LD },
+			],
 			customCss: [
 				'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css',
 				'@fontsource/ibm-plex-mono/400.css',

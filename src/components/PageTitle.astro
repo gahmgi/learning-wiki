@@ -6,7 +6,28 @@ import { pageInfo, joinDots } from '../lib/meta';
 
 const { entry } = Astro.locals.starlightRoute;
 const { isLearning, category, learned } = pageInfo(entry);
+
+// Structured data for one article (2026-12-03). Only what the page already says: title, description,
+// the day it was learned. No author or modified date - the wiki does not record those, and inventing
+// them is worse than leaving them out. `<` is escaped so a title can never close the script tag.
+let articleLd = null;
+if (isLearning) {
+	const ld = {
+		'@context': 'https://schema.org',
+		'@type': 'Article',
+		headline: entry.data.title,
+		description: entry.data.description,
+		inLanguage: 'ko',
+	};
+	if (learned) ld.datePublished = learned;
+	if (Astro.site) {
+		ld.isPartOf = { '@type': 'WebSite', name: 'loglab study wiki', url: new URL('/wiki/', Astro.site).href };
+	}
+	articleLd = JSON.stringify(ld).replace(/</g, '\\u003c');
+}
 ---
+
+{articleLd && <script type="application/ld+json" set:html={articleLd} />}
 
 {
 	isLearning && (
