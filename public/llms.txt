@@ -18,6 +18,7 @@
 - [AI 코딩 에이전트의 검증 루프](https://wiki.aboutlog.app/wiki/tools/agent-verification-loop/)
 - [AI를 활용한 기획서 작성 방법론](https://wiki.aboutlog.app/wiki/tools/ai-proposal-writing-method/)
 - [멀티 에이전트 운용의 구조와 비용](https://wiki.aboutlog.app/wiki/tools/multi-agent-orchestration/)
+- [AI 코칭 대화의 진행 규칙 검증 - 가상 고객 시뮬레이션 여섯 회차](https://wiki.aboutlog.app/wiki/tools/coaching-protocol-simulation/)
 - [AI 시대의 성과관리와 HR의 역할](https://wiki.aboutlog.app/wiki/org-roles/ai-era-performance-management/)
 - [UX 용어와 기본기](https://wiki.aboutlog.app/wiki/design/ux-terms-and-basics/)
 - [UI·디자인 레퍼런스](https://wiki.aboutlog.app/wiki/design/ui-design-references/)
