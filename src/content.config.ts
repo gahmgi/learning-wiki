@@ -37,7 +37,7 @@ export const collections = {
 					ctx.addIssue({
 						code: 'custom',
 						path: ['worknote_id'],
-						message: "WorkNote에서 발행한 페이지는 'worknote_id'가 필요합니다. 위키에서 처음 쓰는 글이면 origin: wiki",
+						message: "어바웃로그(About Log)에서 발행한 페이지는 'worknote_id'가 필요합니다. 위키에서 처음 쓰는 글이면 origin: wiki",
 					});
 				}
 				for (const key of REQUIRED) {
