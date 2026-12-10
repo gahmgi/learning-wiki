@@ -7,7 +7,7 @@
 ## 주제
 
 - 파이프라인: AI가 그림을 만들어도 게임에 들어가는 것은 에셋이라는 관점에서, 사람이 남는 자리를 정리합니다.
-- 도구: AI 코딩 에이전트의 검증 루프, AI를 활용한 기획서 작성, 멀티 에이전트 운용의 구조와 비용.
+- 도구: AI 코딩 에이전트의 검증 루프, AI에 맡길 일의 규모와 사람의 판단 책임, AI를 활용한 기획서 작성, 멀티 에이전트 운용의 구조와 비용.
 - 조직·직무: AI 시대의 성과관리와 HR의 역할.
 - 디자인: 화면 용어와 기본기, UI·디자인 레퍼런스, 이 위키의 디자인을 정한 과정.
 
@@ -16,6 +16,7 @@
 - [loglab study wiki](https://wiki.aboutlog.app/wiki/): 홈. 주제별 글 목록.
 - [왜 게임 개발자는 여전히 포토샵·일러스트레이터를 쓰는가](https://wiki.aboutlog.app/wiki/pipeline/why-artists-still-use-photoshop/)
 - [AI 코딩 에이전트의 검증 루프](https://wiki.aboutlog.app/wiki/tools/agent-verification-loop/)
+- [AI에 맡길 일의 규모와 사람의 판단 책임: 애디 오스마니의 두 글](https://wiki.aboutlog.app/wiki/tools/ambition-and-judgment/)
 - [AI를 활용한 기획서 작성 방법론](https://wiki.aboutlog.app/wiki/tools/ai-proposal-writing-method/)
 - [멀티 에이전트 운용의 구조와 비용](https://wiki.aboutlog.app/wiki/tools/multi-agent-orchestration/)
 - [AI 코칭 대화의 진행 규칙 검증 - 가상 고객 시뮬레이션 여섯 회차](https://wiki.aboutlog.app/wiki/tools/coaching-protocol-simulation/)
