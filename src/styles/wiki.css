@@ -160,6 +160,23 @@ nav.sidebar a:hover { color: var(--sl-color-white); }
 	color: var(--sl-color-gray-2);
 	margin-bottom: 1.75rem;
 }
+/* Copy as Markdown: quiet text controls on the category line. */
+.wiki-headline { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 1rem; margin-top: 1rem; margin-bottom: -0.25rem; }
+.wiki-headline .wiki-eyebrow { margin: 0; }
+.wiki-md { display: flex; gap: 0.875rem; margin: 0; font-size: 0.8125rem; }
+.wiki-md :is(button, a) {
+	padding: 0.375rem 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	color: var(--sl-color-gray-3);
+	text-decoration: underline;
+	text-decoration-color: var(--wiki-line);
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+.wiki-md :is(button, a):hover { color: var(--sl-color-white); }
+.wiki-md button[hidden] { display: none; }
 /* Starlight draws a rule under the title area; keep it as the one hairline. */
 .content-panel + .content-panel { border-top-color: var(--wiki-line); }
 

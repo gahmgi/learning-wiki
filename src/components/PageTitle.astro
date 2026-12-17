@@ -31,11 +31,58 @@ if (isLearning) {
 
 {
 	isLearning && (
-		<p class="wiki-eyebrow">
-			{category}
-			{category && learned && ' · '}
-			<span class="d">{learned}</span>
-		</p>
+		<div class="wiki-headline">
+			<p class="wiki-eyebrow">
+				{category}
+				{category && learned && ' · '}
+				<span class="d">{learned}</span>
+			</p>
+			<p class="wiki-md" data-md={`/${entry.id}.md`}>
+				<button type="button" hidden>
+					Markdown 복사
+				</button>
+				<a href={`/${entry.id}.md`}>Markdown 보기</a>
+				<span class="sr-only" role="status" />
+			</p>
+		</div>
 	)
 }
 <h1 id={PAGE_TITLE_ID} class="wiki-title">{joinDots(entry.data.title)}</h1>
+
+<script>
+	// Copies the page as plain Markdown (src/lib/markdown.ts). Without JS the button stays hidden and the link still works.
+	const box = document.querySelector<HTMLElement>('.wiki-md');
+	const button = box?.querySelector('button');
+	const status = box?.querySelector('[role=status]');
+	if (box && button && status) {
+		const label = button.textContent;
+		let timer = 0;
+		const load = async () => {
+			const res = await fetch(box.dataset.md!);
+			if (!res.ok) throw new Error(String(res.status));
+			return res.text();
+		};
+		button.hidden = false;
+		button.addEventListener('click', async () => {
+			let message = '복사했습니다';
+			try {
+				// Safari only allows the write inside the click, so hand it the pending text.
+				if (typeof ClipboardItem === 'function' && navigator.clipboard.write) {
+					const blob = load().then((t) => new Blob([t], { type: 'text/plain' }));
+					await navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })]);
+				} else {
+					await navigator.clipboard.writeText(await load());
+				}
+			} catch {
+				message = '복사하지 못했습니다';
+			}
+			button.textContent = message;
+			status.textContent = message;
+			clearTimeout(timer);
+			timer = window.setTimeout(() => {
+				button.textContent = label;
+				status.textContent = '';
+			}, 1800);
+		});
+	}
+</script>
