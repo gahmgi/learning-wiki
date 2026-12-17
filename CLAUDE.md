@@ -105,6 +105,12 @@ import SummaryCard from '../../../../components/SummaryCard.astro';
 - 흐름도에서 `human: true`인 단계는 담당 칸에 "사람 판단"이 붙고 강조색으로 표시됩니다. 사람이 판단하고 책임지는 자리에만 씁니다.
 - 그림(캡처)은 `src/assets/<카테고리>/`에 webp로 두고 `<figure class="wiki-shot">`로 넣습니다. 예시는 `wiki/design/ui-design-references.mdx`.
 
+### Markdown 복사 (2026-12-17)
+
+- 글마다 `/wiki/<폴더>/<이름>.md` 주소에 같은 내용이 일반 Markdown으로 나옵니다. 제목 위 「Markdown 복사」가 이 글을 복사하고, 「Markdown 보기」가 이 주소를 엽니다. JS가 없으면 「Markdown 보기」만 보입니다.
+- 변환 규칙은 `src/lib/markdown.ts`의 `PARTS`에 있습니다. **새 시각화 부품을 만들면 여기에 변환 규칙을 더합니다.** 없으면 빌드가 멈춥니다.
+- 내부 값(`worknote_id` 등)은 넣지 않습니다.
+
 ### 디자인 기준 (A안 「연구 노트」, 2026-11-11 채택)
 
 정한 과정과 시안 세 가지는 위키의 [UI·디자인 레퍼런스](src/content/docs/wiki/design/ui-design-references.mdx) 페이지에 있습니다. 화면을 고칠 때는 아래를 지킵니다.
