@@ -224,7 +224,7 @@ nav.sidebar a:hover { color: var(--sl-color-white); }
 .wiki-compare td { text-align: start; vertical-align: top; padding: 0.6rem 0.9rem 0.6rem 0; border-bottom: 1px solid var(--wiki-line); }
 .wiki-compare thead th { font-size: 0.8125rem; font-weight: 500; color: var(--sl-color-gray-3); }
 .wiki-compare tbody th { font-weight: 600; color: var(--sl-color-white); min-width: 5rem; max-width: 11rem; }
-.wiki-compare td { color: var(--sl-color-gray-2); }
+.wiki-compare td { color: var(--sl-color-gray-2); min-width: 7rem; }
 .wiki-compare td.hl { color: var(--sl-color-white); font-weight: 600; }
 /* Narrow screens: a row of three or more columns cannot fit, so each row stacks into a block.
    The row label leads, and each cell carries its column name (data-label) in small grey text. */
