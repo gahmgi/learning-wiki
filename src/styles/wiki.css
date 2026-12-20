@@ -239,7 +239,8 @@ nav.sidebar a:hover { color: var(--sl-color-white); }
 	.wiki-compare tbody tr:first-child { border-top: 1px solid var(--wiki-line); }
 	.wiki-compare th,
 	.wiki-compare td { border-bottom: 0; padding: 0.15rem 0; }
-	.wiki-compare tbody th { padding-bottom: 0.3rem; }
+	/* tbody th outranks the stack rule above, so its wide-screen width limit is lifted here. */
+	.wiki-compare tbody th { padding-bottom: 0.3rem; min-width: 0; max-width: none; }
 	.wiki-compare td::before {
 		content: attr(data-label);
 		display: block;
