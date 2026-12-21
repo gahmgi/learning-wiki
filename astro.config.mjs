@@ -18,6 +18,7 @@ const CATEGORIES = [
 	{ label: '조직·직무', dir: 'org-roles' },
 	{ label: '디자인', dir: 'design' },
 	{ label: '코칭', dir: 'coaching' },
+	{ label: '스크랩', dir: 'scraps' },
 ];
 
 // Show a category only once it has at least one page, so the sidebar never lists empty sections.

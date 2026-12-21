@@ -6,6 +6,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
 	'org-roles': '조직·직무',
 	design: '디자인',
 	coaching: '코칭',
+	scraps: '스크랩',
 };
 
 export interface Source {

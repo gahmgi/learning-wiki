@@ -1,6 +1,6 @@
 # loglab study wiki
 
-> 공부한 것을 표와 흐름으로 정리해 두는 개인 위키입니다. 게임 개발과 AI 아트 파이프라인에서 시작해 도구, 조직·직무, 디자인, 코칭으로 넓혀 갑니다.
+> 공부한 것을 표와 흐름으로 정리해 두는 개인 위키입니다. 게임 개발과 AI 아트 파이프라인에서 시작해 도구, 조직·직무, 디자인, 코칭으로 넓혀 갑니다. 원문이 좋은 글은 스크랩으로 링크와 요약만 둡니다.
 
 글마다 무엇을 확인했고 무엇을 아직 보지 못했는지(정리 상태)와 출처를 함께 적습니다. 확인 범위가 좁은 글은 그 사실을 본문에 밝힙니다.
 
@@ -13,6 +13,7 @@
 - 조직·직무: AI 시대의 성과관리와 HR의 역할.
 - 디자인: 화면 용어와 기본기, UI·디자인 레퍼런스, 이 위키의 디자인을 정한 과정.
 - 코칭: 코칭에서 감정을 적용한 개념적 프레임워크, 상담과 심리치료의 신경과학 수용을 다룬 박사논문 정리.
+- 스크랩: Anthropic이 제안한 AI를 잘 쓰는 조직의 세 지렛대(마인드셋·스킬·접근).
 
 ## 글 목록
 
@@ -34,6 +35,7 @@
 - [화면의 목적에 따라 달라지는 레퍼런스와 검수 기준](https://wiki.aboutlog.app/wiki/design/ui-references-by-purpose/)
 - [코칭에서 감정을 적용한 개념적 프레임워크 - 유영훈(2026) 박사논문](https://wiki.aboutlog.app/wiki/coaching/emotion-applied-coaching-framework/)
 - [상담과 심리치료의 신경과학 수용 - 유문희(2025) 박사논문](https://wiki.aboutlog.app/wiki/coaching/neuroscience-adoption-in-counseling/)
+- [AI를 잘 쓰는 조직의 세 지렛대](https://wiki.aboutlog.app/wiki/scraps/ai-fluent-organization/)
 
 ## 참고
 
