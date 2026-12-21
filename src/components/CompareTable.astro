@@ -1,6 +1,7 @@
 ---
 // Comparison table with horizontal hairlines only. columns: header labels (first = row-label column).
 // rows: cell arrays. highlight: optional column index whose cells are set in full weight.
+// On narrow screens each row stacks into a block (CSS only); data-label carries the column name for that view.
 interface Props {
 	caption?: string;
 	columns: string[];
@@ -22,7 +23,13 @@ const { caption, columns, rows, highlight } = Astro.props;
 					rows.map((r) => (
 						<tr>
 							{r.map((cell, i) =>
-								i === 0 ? <th scope="row">{cell}</th> : <td class:list={{ hl: i === highlight }}>{cell}</td>,
+								i === 0 ? (
+									<th scope="row">{cell}</th>
+								) : (
+									<td class:list={{ hl: i === highlight }} data-label={columns[i]}>
+										{cell}
+									</td>
+								),
 							)}
 						</tr>
 					))
