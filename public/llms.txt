@@ -36,6 +36,7 @@
 - [코칭에서 감정을 적용한 개념적 프레임워크 - 유영훈(2026) 박사논문](https://wiki.aboutlog.app/wiki/coaching/emotion-applied-coaching-framework/)
 - [상담과 심리치료의 신경과학 수용 - 유문희(2025) 박사논문](https://wiki.aboutlog.app/wiki/coaching/neuroscience-adoption-in-counseling/)
 - [AI를 잘 쓰는 조직의 세 지렛대](https://wiki.aboutlog.app/wiki/scraps/ai-fluent-organization/)
+- [여러 AI를 쓰는 회사와 개발자들의 실제 방식](https://wiki.aboutlog.app/wiki/tools/multi-agent-practitioners/)
 
 ## 참고
 
