@@ -92,7 +92,7 @@ body {
 .sl-markdown-content a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .sl-markdown-content :is(ul, ol) li + li { margin-top: 0.25rem; }
 
-/* ---------- Chrome: header, sidebar ---------- */
+/* ---------- Chrome: header (left list and side panes: panes.css) ---------- */
 header.header { border-bottom: 1px solid var(--wiki-line); }
 .wiki-site-title {
 	font-size: 1rem;
@@ -103,22 +103,6 @@ header.header { border-bottom: 1px solid var(--wiki-line); }
 	white-space: nowrap;
 }
 .wiki-site-title span { font-weight: 400; color: var(--sl-color-gray-3); }
-
-#starlight__sidebar .group-label .large,
-nav.sidebar :is(summary .large, .large) {
-	font-size: 0.8125rem;
-	font-weight: 600;
-	color: var(--sl-color-gray-3);
-}
-nav.sidebar a { font-size: 0.875rem; color: var(--sl-color-gray-2); }
-nav.sidebar a[aria-current='page'],
-nav.sidebar a[aria-current='page']:hover,
-nav.sidebar a[aria-current='page']:focus {
-	background: transparent;
-	color: var(--sl-color-white);
-	font-weight: 600;
-}
-nav.sidebar a:hover { color: var(--sl-color-white); }
 
 /* Starlight asides: a quiet note line, not a coloured box. */
 .starlight-aside {

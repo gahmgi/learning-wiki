@@ -1,0 +1,157 @@
+/*
+ * Left list and side panes. The same file is used by loglab study wiki and loglab private wiki;
+ * change both together. Tokens come from wiki.css.
+ */
+
+/* ---------- Left list ---------- */
+/* One article = one block. The gap between articles must clearly beat the line gap inside one
+   (28px vs 20px before 2026-12-27, which made two-line titles run together). No rules, no boxes. */
+nav.sidebar .top-level > li + li { margin-top: 1.375rem; }
+nav.sidebar summary .large {
+	font-size: 0.8125rem;
+	font-weight: 600;
+	color: var(--sl-color-gray-3);
+}
+nav.sidebar ul ul li { margin: 0; border: 0; padding: 0; }
+nav.sidebar ul ul a {
+	padding-block: 0.4375rem;
+	font-size: 0.875rem;
+	line-height: 1.4;
+	color: var(--sl-color-gray-1);
+}
+/* Phone menu: finger-sized rows. */
+@media (max-width: 49.99rem) {
+	nav.sidebar ul ul a { padding-block: 0.625rem; font-size: 0.9375rem; }
+}
+/* Subtitle after " - " or ":" (src/lib/sidebar-labels.ts): quieter, so each block starts on a dark line. */
+nav.sidebar ul ul a[data-sub]::after {
+	content: attr(data-sub);
+	display: block;
+	margin-top: 0.125rem;
+	font-size: 0.8125rem;
+	font-weight: 400;
+	color: var(--sl-color-gray-3);
+}
+nav.sidebar ul ul a:hover { color: var(--sl-color-white); text-decoration: underline; text-decoration-color: var(--sl-color-gray-4); text-underline-offset: 3px; }
+nav.sidebar ul ul a[data-sub]:hover::after { text-decoration: none; display: block; }
+nav.sidebar a[aria-current='page'],
+nav.sidebar a[aria-current='page']:hover,
+nav.sidebar a[aria-current='page']:focus {
+	background: transparent;
+	color: var(--sl-color-white);
+	font-weight: 700;
+}
+
+/* ---------- Side panes: fold and resize (wide screens) ---------- */
+/* Widths are px so src/lib/panes.ts can read them back. */
+:root {
+	--wiki-left-w: 288px;
+	--wiki-right-w: 288px;
+}
+.wiki-title-row { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.wiki-pane-toggle {
+	display: none;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	border: 0;
+	border-radius: 0.375rem;
+	background: transparent;
+	color: var(--sl-color-gray-3);
+	cursor: pointer;
+}
+.wiki-pane-toggle:hover { color: var(--sl-color-white); background: var(--sl-color-gray-6); }
+.wiki-pane-toggle .pane { fill: currentColor; opacity: 0.28; }
+:root[data-left-off] .wiki-pane-toggle.left .pane,
+:root[data-right-off] .wiki-pane-toggle.right .pane { opacity: 0; }
+.wiki-pane-toggle:focus-visible { outline: 2px solid var(--wiki-accent); outline-offset: 1px; }
+.wiki-resizer { display: none; }
+
+@media (min-width: 50rem) {
+	:root[data-has-sidebar] { --sl-content-inline-start: var(--wiki-left-w); }
+	:root[data-has-sidebar] .wiki-pane-toggle.left { display: inline-flex; margin-inline-start: -0.375rem; }
+	.sidebar-pane { width: var(--wiki-left-w); }
+	:root[data-has-sidebar][data-left-off] { --sl-content-inline-start: 0px; }
+	:root[data-left-off] .sidebar-pane { display: none; }
+
+	/* Header: title column follows the left pane, search sits over the reading column. */
+	header.header > .header {
+		grid-template-columns:
+			minmax(max-content, calc(var(--sl-content-inline-start, 0px) - var(--sl-nav-pad-x) - var(--sl-nav-gap)))
+			minmax(0, 1fr)
+			auto;
+	}
+	:root[data-left-off] header.header > .header { grid-template-columns: max-content minmax(0, 1fr) auto; }
+
+	:root[data-has-sidebar]:not([data-left-off]) .wiki-resizer.left {
+		display: block;
+		left: calc(var(--wiki-left-w) - 4px);
+	}
+}
+
+@media (min-width: 72rem) {
+	:root[data-has-toc] .wiki-pane-toggle.right { display: inline-flex; }
+	:root[data-has-toc] .right-sidebar-container {
+		width: var(--wiki-right-w);
+		margin-inline-start: 0;
+	}
+	/* Starlight's fixed panel is width:100%, which resolves against the viewport; pin it to the pane. */
+	:root[data-has-toc] .right-sidebar { width: var(--wiki-right-w); }
+	:root[data-has-toc] .main-pane {
+		width: calc(100% - var(--wiki-right-w));
+		--sl-content-margin-inline: auto;
+	}
+	:root[data-has-toc][data-right-off] .right-sidebar-container { display: none; }
+	:root[data-has-toc][data-right-off] .main-pane { width: 100%; }
+	/* With the margin folded, page info goes back under the body as on narrow screens. */
+	:root[data-right-off] .wiki-provenance-inline { display: block; }
+
+	:root[data-has-toc]:not([data-right-off]) .wiki-resizer.right {
+		display: block;
+		right: calc(var(--wiki-right-w) - 4px);
+	}
+}
+
+.wiki-resizer {
+	position: fixed;
+	top: var(--sl-nav-height);
+	bottom: 0;
+	width: 8px;
+	z-index: calc(var(--sl-z-index-menu) + 1);
+	cursor: col-resize;
+	touch-action: none;
+}
+/* A short grip on the border says the edge can be dragged; the full line shows only while pointing at it. */
+.wiki-resizer::before {
+	content: '';
+	position: absolute;
+	top: calc(50% - 1rem);
+	left: 2px;
+	width: 4px;
+	height: 2rem;
+	border-radius: 2px;
+	background: var(--sl-color-gray-4);
+	opacity: 0.55;
+}
+.wiki-resizer:is(:hover, :focus-visible, :active)::before { opacity: 1; }
+.wiki-resizer::after {
+	content: '';
+	position: absolute;
+	inset-block: 0;
+	left: 3px;
+	width: 2px;
+	background: transparent;
+	transition: background-color 0.12s;
+}
+.wiki-resizer:hover::after,
+.wiki-resizer:focus-visible::after,
+.wiki-resizer:active::after { background: var(--sl-color-gray-4); }
+.wiki-resizer:focus-visible { outline: none; }
+:root[data-resizing],
+:root[data-resizing] * { cursor: col-resize !important; user-select: none; }
+@media print { .wiki-resizer, .wiki-pane-toggle { display: none !important; } }
+/* Without scripts the buttons would do nothing. */
+@media (scripting: none) { .wiki-pane-toggle { display: none !important; } }

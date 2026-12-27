@@ -1,0 +1,8 @@
+---
+// Overrides Starlight's ThemeSelect only to put the right pane toggle beside it.
+import Default from '@astrojs/starlight/components/ThemeSelect.astro';
+import PaneToggle from './PaneToggle.astro';
+---
+
+<PaneToggle side="right" />
+<Default />
