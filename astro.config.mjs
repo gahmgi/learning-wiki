@@ -83,7 +83,7 @@ export default defineConfig({
 				ThemeSelect: './src/components/ThemeSelect.astro',
 			},
 			pagination: false,
-			routeMiddleware: './src/lib/sidebar-labels.ts',
+			routeMiddleware: './src/lib/sidebar.ts',
 			// Categories read in 가나다 order whatever order they are listed in above.
 			sidebar: CATEGORIES.filter((c) => hasPages(c.dir)).sort((a, b) => a.label.localeCompare(b.label, 'ko')).map((c) => ({
 				label: c.label,

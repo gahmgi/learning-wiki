@@ -120,9 +120,9 @@ import SummaryCard from '../../../../components/SummaryCard.astro';
 - 서체는 Pretendard 하나. 고정폭(IBM Plex Mono)은 날짜·단계 번호 같은 **숫자에만** 씁니다. 한글 라벨에 고정폭을 쓰면 글자 사이가 벌어져 보입니다.
 - 색은 `src/styles/wiki.css` 맨 위 토큰만 씁니다. 따뜻한 무채색 + 이끼색 강조 하나. **파란색·파란 음영은 쓰지 않습니다.**
 - 칠한 상자, 둥근 카드, **카드 왼쪽 굵은 세로선**을 만들지 않습니다. 구분은 가는 가로선과 여백으로 합니다.
-- 출처·정리 상태는 본문이 아니라 오른쪽 여백에 둡니다(`PageSidebar`·`Provenance` 부품). 좁은 화면에서는 `PageMeta`(Starlight `MarkdownContent` 대체)가 본문 아래에 같은 내용을 붙이고, 리드 문장도 이 부품이 그립니다.
-- **왼쪽 목록과 좌우 창**(2026-12-27)은 `src/styles/panes.css`, `src/lib/panes.ts`, `src/lib/sidebar-labels.ts`, `src/components/PaneToggle.astro`, `ThemeSelect.astro` 다섯 파일이고 개인 위키와 글자까지 같습니다. 고치면 두 저장소를 함께 고칩니다.
-  - 분류는 `CATEGORIES`에 적은 순서와 상관없이 가나다순으로 나옵니다.
+- 오른쪽 여백은 목차를 먼저 두고 그 아래에 정리 상태와 출처를 둡니다. 출처·정리 상태는 본문에 두지 않습니다(`PageSidebar`·`Provenance` 부품). 좁은 화면에서는 `PageMeta`(Starlight `MarkdownContent` 대체)가 본문 아래에 같은 내용을 붙이고, 리드 문장도 이 부품이 그립니다.
+- **왼쪽 목록과 좌우 창**(2026-12-27)은 `src/styles/panes.css`, `src/lib/panes.ts`, `src/lib/sidebar.ts`, `src/components/PaneToggle.astro`, `ThemeSelect.astro`, `src/content/i18n/ko.json`(검색 문구) 여섯 파일이고 개인 위키와 글자까지 같습니다. 고치면 두 저장소를 함께 고칩니다.
+  - 분류는 `CATEGORIES`에 적은 순서와 상관없이 가나다순으로, 분류 안의 글은 `learned` 날짜가 최신인 것부터 나옵니다. 날짜가 같을 때만 `sidebar.order`를 봅니다.
   - 제목에 ` - ` 나 `: ` 가 있으면 목록에서 뒷부분이 작은 둘째 줄로 내려갑니다. 글의 제목은 바뀌지 않습니다.
   - 글 사이 간격은 글 안의 줄 간격보다 뚜렷하게 넓게 둡니다. 목록에 세로선이나 상자를 다시 넣지 않습니다.
   - 창 접기와 폭 조절은 JS가 있을 때만 붙는 편의 기능입니다. JS가 없으면 단추가 숨고 기본 폭으로 보입니다.

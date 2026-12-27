@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
-import { docsLoader } from '@astrojs/starlight/loaders';
-import { docsSchema } from '@astrojs/starlight/schema';
+import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
+import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 
 // Learning pages must carry provenance. Hub pages (wiki home, category index) are exempt;
 // scripts/check-hubs.mjs makes sure only index files use `page: hub`.
@@ -28,6 +28,8 @@ const learningFields = z.object({
 const REQUIRED = ['status', 'sources', 'learned'] as const;
 
 export const collections = {
+	// Korean strings Starlight does not ship (search results): src/content/i18n/ko.json
+	i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
 	docs: defineCollection({
 		loader: docsLoader(),
 		schema: (context) =>
