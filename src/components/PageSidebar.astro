@@ -1,6 +1,6 @@
 ---
-// Overrides Starlight's PageSidebar. Learning pages put provenance in the right margin (wide screens),
-// then the table of contents. Hub pages keep only the table of contents.
+// Overrides Starlight's PageSidebar. Right margin (wide screens): the table of contents, then provenance
+// on learning pages. Hub pages keep only the table of contents.
 import MobileTableOfContents from 'virtual:starlight/components/MobileTableOfContents';
 import TableOfContents from 'virtual:starlight/components/TableOfContents';
 import { pageInfo } from '../lib/meta';
@@ -21,12 +21,12 @@ const { isLearning } = pageInfo(entry);
 	(isLearning || toc) && (
 		<div class="right-sidebar-panel sl-hidden lg:sl-block">
 			<div class="wiki-margin">
-				{isLearning && <Provenance />}
 				{toc && (
 					<div class="wiki-toc">
 						<TableOfContents />
 					</div>
 				)}
+				{isLearning && <Provenance />}
 			</div>
 		</div>
 	)

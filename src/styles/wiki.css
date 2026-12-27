@@ -180,7 +180,12 @@ header.header { border-bottom: 1px solid var(--wiki-line); }
 
 .wiki-provenance-inline { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--wiki-line); }
 @media (min-width: 72rem) { .wiki-provenance-inline { display: none; } }
-.wiki-toc { padding-top: 1.25rem; border-top: 1px solid var(--wiki-line); }
+/* Right margin: contents first, because it is used while reading; sources follow under one hairline. */
+.wiki-toc + .wiki-prov { padding-top: 1.5rem; border-top: 1px solid var(--wiki-line); }
+
+/* The body allows breaks anywhere (long URLs), which lets a table squeeze its first column to
+   "사이드 / 바". Inside tables, break only where words end; a table that is still too wide scrolls. */
+.sl-markdown-content :is(th, td) { overflow-wrap: break-word; }
 
 /* ---------- Visual parts ---------- */
 .wiki-gist {
