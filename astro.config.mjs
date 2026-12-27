@@ -62,21 +62,30 @@ export default defineConfig({
 					attrs: { property: 'og:image:alt', content: 'loglab study wiki. 공부한 것을 표와 흐름으로 정리해 두는 개인 위키' },
 				},
 				{ tag: 'script', attrs: { type: 'application/ld+json' }, content: SITE_LD },
+				// Restore side pane widths and folded state before first paint (see src/lib/panes.ts).
+				{
+					tag: 'script',
+					content: `(()=>{try{const s=localStorage,r=document.documentElement;for(const k of ['left','right']){const w=s.getItem('wiki-'+k+'-w');if(w)r.style.setProperty('--wiki-'+k+'-w',w+'px');if(s.getItem('wiki-'+k+'-off')==='1')r.setAttribute('data-'+k+'-off','')}}catch(e){}})();`,
+				},
 			],
 			customCss: [
 				'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css',
 				'@fontsource/ibm-plex-mono/400.css',
 				'@fontsource/ibm-plex-mono/500.css',
 				'./src/styles/wiki.css',
+				'./src/styles/panes.css',
 			],
 			components: {
 				MarkdownContent: './src/components/PageMeta.astro',
 				PageTitle: './src/components/PageTitle.astro',
 				PageSidebar: './src/components/PageSidebar.astro',
 				SiteTitle: './src/components/SiteTitle.astro',
+				ThemeSelect: './src/components/ThemeSelect.astro',
 			},
 			pagination: false,
-			sidebar: CATEGORIES.filter((c) => hasPages(c.dir)).map((c) => ({
+			routeMiddleware: './src/lib/sidebar-labels.ts',
+			// Categories read in 가나다 order whatever order they are listed in above.
+			sidebar: CATEGORIES.filter((c) => hasPages(c.dir)).sort((a, b) => a.label.localeCompare(b.label, 'ko')).map((c) => ({
 				label: c.label,
 				items: [{ autogenerate: { directory: `wiki/${c.dir}` } }],
 			})),

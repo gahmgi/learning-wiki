@@ -1,6 +1,12 @@
 ---
 // Overrides Starlight's SiteTitle: "loglab" in full weight, "study wiki" quiet.
+// The left pane toggle sits in front of the title on wide screens.
+import PaneToggle from './PaneToggle.astro';
+
 const { siteTitleHref } = Astro.locals.starlightRoute;
 ---
 
-<a href={siteTitleHref} class="wiki-site-title" translate="no">loglab <span>study wiki</span></a>
+<div class="wiki-title-row">
+	<PaneToggle side="left" />
+	<a href={siteTitleHref} class="wiki-site-title" translate="no">loglab <span>study wiki</span></a>
+</div>

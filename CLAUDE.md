@@ -121,6 +121,11 @@ import SummaryCard from '../../../../components/SummaryCard.astro';
 - 색은 `src/styles/wiki.css` 맨 위 토큰만 씁니다. 따뜻한 무채색 + 이끼색 강조 하나. **파란색·파란 음영은 쓰지 않습니다.**
 - 칠한 상자, 둥근 카드, **카드 왼쪽 굵은 세로선**을 만들지 않습니다. 구분은 가는 가로선과 여백으로 합니다.
 - 출처·정리 상태는 본문이 아니라 오른쪽 여백에 둡니다(`PageSidebar`·`Provenance` 부품). 좁은 화면에서는 `PageMeta`(Starlight `MarkdownContent` 대체)가 본문 아래에 같은 내용을 붙이고, 리드 문장도 이 부품이 그립니다.
+- **왼쪽 목록과 좌우 창**(2026-12-27)은 `src/styles/panes.css`, `src/lib/panes.ts`, `src/lib/sidebar-labels.ts`, `src/components/PaneToggle.astro`, `ThemeSelect.astro` 다섯 파일이고 개인 위키와 글자까지 같습니다. 고치면 두 저장소를 함께 고칩니다.
+  - 분류는 `CATEGORIES`에 적은 순서와 상관없이 가나다순으로 나옵니다.
+  - 제목에 ` - ` 나 `: ` 가 있으면 목록에서 뒷부분이 작은 둘째 줄로 내려갑니다. 글의 제목은 바뀌지 않습니다.
+  - 글 사이 간격은 글 안의 줄 간격보다 뚜렷하게 넓게 둡니다. 목록에 세로선이나 상자를 다시 넣지 않습니다.
+  - 창 접기와 폭 조절은 JS가 있을 때만 붙는 편의 기능입니다. JS가 없으면 단추가 숨고 기본 폭으로 보입니다.
 - 한글 줄바꿈은 `word-break: keep-all`. 제목·리드의 가운뎃점은 `joinDots`로 앞에서 줄이 바뀌지 않게 합니다.
 - 고친 뒤에는 데스크톱·좁은 화면(500px)·다크를 렌더해서 직접 봅니다. 빌드 통과는 디자인 확인이 아닙니다.
 
