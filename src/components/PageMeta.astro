@@ -1,8 +1,10 @@
 ---
 // Overrides Starlight's MarkdownContent: lead sentence above the body; on narrow screens the
 // provenance block (status, sources) follows the body because the right margin is hidden there.
+// Other articles in the category come last.
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import { pageInfo, joinDots } from '../lib/meta';
+import NextReads from './NextReads.astro';
 import Provenance from './Provenance.astro';
 
 const { entry } = Astro.locals.starlightRoute;
@@ -18,6 +20,7 @@ const { isLearning } = pageInfo(entry);
 		</div>
 	)
 }
+{isLearning && <NextReads />}
 
 <script>
 	// Heading link icons: copy the section URL instead of only changing the hash, and say so.

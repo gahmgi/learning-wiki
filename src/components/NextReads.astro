@@ -1,0 +1,53 @@
+---
+// After the last line of an article: up to three others from the same category, so a reader can go on
+// without returning to the left list. Shared by both wikis. The order is the left list's own (newest
+// first, src/lib/sidebar.ts): it continues below the current article and wraps to the top, so every
+// article gets its turn and letters lead to the issue before. A category with one article shows nothing.
+import { getCollection } from 'astro:content';
+import type { StarlightRouteData } from '@astrojs/starlight/route-data';
+import { joinDots } from '../lib/meta';
+import { pathId } from '../lib/sidebar';
+
+type Entry = StarlightRouteData['sidebar'][number];
+type Group = Extract<Entry, { type: 'group' }>;
+type Link = Extract<Entry, { type: 'link' }>;
+
+const HOW_MANY = 3;
+const isLink = (e: Entry): e is Link => e.type === 'link';
+
+function groupOf(entries: Entry[]): Group | undefined {
+	for (const e of entries) {
+		if (e.type !== 'group') continue;
+		if (e.entries.some((x) => isLink(x) && x.isCurrent)) return e;
+		const inner = groupOf(e.entries);
+		if (inner) return inner;
+	}
+}
+
+const group = groupOf(Astro.locals.starlightRoute.sidebar);
+const links = (group?.entries ?? []).filter(isLink);
+const at = links.findIndex((l) => l.isCurrent);
+const docs = new Map((await getCollection('docs')).map((d) => [d.id, d.data]));
+const picks = [...links.slice(at + 1), ...links.slice(0, Math.max(at, 0))].slice(0, HOW_MANY).map((l) => {
+	const data = docs.get(pathId(l.href));
+	// One sentence is enough to choose by; the article opens with the full lead.
+	const line = data?.description?.split(/(?<=[다요]\.)\s/)[0];
+	return { href: l.href, title: data?.title ?? l.label, line };
+});
+---
+
+{
+	group && picks.length > 0 && (
+		<nav class="wiki-next not-content print:hidden" aria-labelledby="wiki-next-title" data-pagefind-ignore>
+			<h2 id="wiki-next-title">{group.label} 분류의 다른 글</h2>
+			<ul>
+				{picks.map((p) => (
+					<li>
+						<a href={p.href}>{joinDots(p.title)}</a>
+						{p.line && <p>{joinDots(p.line)}</p>}
+					</li>
+				))}
+			</ul>
+		</nav>
+	)
+}

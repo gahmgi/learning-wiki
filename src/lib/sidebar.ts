@@ -11,7 +11,8 @@ type Entry = StarlightRouteData['sidebar'][number];
 
 const SPLIT = /^(.{2,}?)(?:\s+-\s+|:\s+)(.{2,})$/;
 
-const trim = (path: string) => decodeURIComponent(path).replace(/^\/+|\/+$/g, '');
+// "/wiki/tools/x/" -> "wiki/tools/x", the id of that page in the docs collection.
+export const pathId = (path: string) => decodeURIComponent(path).replace(/^\/+|\/+$/g, '');
 
 const dates = getCollection('docs').then(
 	(docs) =>
@@ -24,7 +25,7 @@ const dates = getCollection('docs').then(
 );
 
 function arrange(entries: Entry[], dateOf: Map<string, number>) {
-	const time = (entry: Entry) => (entry.type === 'link' ? (dateOf.get(trim(entry.href)) ?? Infinity) : Infinity);
+	const time = (entry: Entry) => (entry.type === 'link' ? (dateOf.get(pathId(entry.href)) ?? Infinity) : Infinity);
 	for (const entry of entries) {
 		if (entry.type === 'group') {
 			// Infinity - Infinity is NaN, so compare instead of subtracting.
