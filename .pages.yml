@@ -57,10 +57,10 @@ content:
             - name: wiki
               label: 위키에서 직접 작성
             - name: worknote
-              label: WorkNote 노트에서 발행
+              label: 어바웃로그 노트에서 발행
       - name: worknote_id
-        label: WorkNote 노트 ID
-        description: 쓴 곳이 WorkNote일 때만 넣습니다.
+        label: 어바웃로그 노트 ID
+        description: 쓴 곳이 어바웃로그일 때만 넣습니다.
         type: string
       - name: status
         label: 정리 상태
