@@ -48,6 +48,7 @@ Cloudflare에서는 Access입니다(개인 위키 `gahmgi/private-wiki`가 그�
 | 디자인 | `src/content/docs/wiki/design/` |
 | 코칭 | `src/content/docs/wiki/coaching/` |
 | 스크랩 | `src/content/docs/wiki/scraps/` |
+| 정기 레터 | `src/content/docs/wiki/letters/` (파일 이름은 발행일 `2026-12-17.md`, 새 호가 위로 오게 `sidebar.order` 에 음수 날짜) |
 
 - 카테고리는 페이지가 하나라도 생겨야 사이드바에 나옵니다(`astro.config.mjs`의 `hasPages`). 빈 개요 페이지를 미리 만들지 않습니다.
 - 새 카테고리를 더하면 `astro.config.mjs`의 `CATEGORIES`와 `src/lib/meta.ts`의 `CATEGORY_LABELS` 두 곳에 한 줄씩 넣습니다.

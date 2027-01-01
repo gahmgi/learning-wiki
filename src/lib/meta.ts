@@ -7,6 +7,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
 	design: '디자인',
 	coaching: '코칭',
 	scraps: '스크랩',
+	letters: '정기 레터',
 };
 
 export interface Source {
