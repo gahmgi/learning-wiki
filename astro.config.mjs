@@ -19,6 +19,7 @@ const CATEGORIES = [
 	{ label: '디자인', dir: 'design' },
 	{ label: '코칭', dir: 'coaching' },
 	{ label: '스크랩', dir: 'scraps' },
+	{ label: '정기 레터', dir: 'letters' },
 ];
 
 // Show a category only once it has at least one page, so the sidebar never lists empty sections.

@@ -14,6 +14,7 @@
 - 디자인: 화면 용어와 기본기, UI·디자인 레퍼런스, 이 위키의 디자인을 정한 과정.
 - 코칭: 코칭에서 감정을 적용한 개념적 프레임워크, 상담과 심리치료의 신경과학 수용을 다룬 박사논문 정리.
 - 스크랩: Anthropic이 제안한 AI를 잘 쓰는 조직의 세 지렛대(마인드셋·스킬·접근).
+- 정기 레터: 한 주 동안 모은 영상과 글 가운데 볼 만한 것을 골라 짧게 정리합니다.
 
 ## 글 목록
 
@@ -38,6 +39,7 @@
 - [AI를 잘 쓰는 조직의 세 지렛대](https://wiki.aboutlog.app/wiki/scraps/ai-fluent-organization/)
 - [여러 AI를 쓰는 회사와 개발자들의 실제 방식](https://wiki.aboutlog.app/wiki/tools/multi-agent-practitioners/)
 - [터미널 설치 명령을 붙여넣기 전에 확인할 것](https://wiki.aboutlog.app/wiki/tools/install-command-check/)
+- [정기 레터 2호 - AI에게 일하는 순서 대신 목표와 채점 기준을 준다](https://wiki.aboutlog.app/wiki/letters/2026-12-25/)
 
 ## 참고
 
